@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BridalGlow | Bridal Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">👰 BridalGlow</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#artists">Artists</a></li>
+            <li><a href="#wishlist">Favorites</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home -->
+    <section id="home" class="hero">
+        <div>
+            <h1>Make Your Wedding Day Magical</h1>
+            <p>Discover the best bridal makeup artists, mehndi designers,
+                photographers and wedding professionals.</p>
+            <a href="#services" class="main-btn">Explore Services</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <h2>Our Bridal Services</h2>
+        <p class="section-description">Everything you need for your special day.</p>
+
+        <div class="service-container">
+            <div class="service-card"><span>💄</span><h3>Bridal Makeup</h3><p>Beautiful bridal makeup for your big day.</p></div>
+            <div class="service-card"><span>🎨</span><h3>Mehndi Art</h3><p>Traditional and modern mehndi designs.</p></div>
+            <div class="service-card"><span>📸</span><h3>Photography</h3><p>Capture your unforgettable moments.</p></div>
+            <div class="service-card"><span>👗</span><h3>Bridal Wear</h3><p>Find your perfect wedding outfit.</p></div>
+            <div class="service-card"><span>💇‍♀️</span><h3>Hair Styling</h3><p>Elegant hairstyles for brides.</p></div>
+            <div class="service-card"><span>✨</span><h3>Skincare</h3><p>Get glowing skin for your wedding.</p></div>
+        </div>
+    </section>
+
+    <!-- Artists -->
+    <section id="artists" class="section">
+        <h2>Our Featured Artists</h2>
+        <p class="section-description">Meet our talented wedding professionals.</p>
+
+        <div class="artist-filters">
+            <input type="text" id="artistSearch" placeholder="Search artists...">
+
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="makeup">Makeup</option>
+                <option value="photography">Photography</option>
+                <option value="bridalwear">Bridal Wear</option>
+                <option value="mehndi">Mehndi</option>
+            </select>
+
+            <select id="priceFilter">
+                <option value="all">All Prices</option>
+                <option value="under5000">Under ₹5,000</option>
+                <option value="5000to8000">₹5,000 – ₹8,000</option>
+                <option value="above8000">Above ₹8,000</option>
+            </select>
+        </div>
+
+        <div class="artist-container">
+
+            <div class="artist-card" data-category="makeup" data-price="5000">
+                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600" alt="Makeup artist">
+                <h3>Priya Makeup Studio</h3>
+                <p>Bridal Makeup Artist</p>
+                <p class="rating">⭐ 4.9/5</p>
+                <p class="price">Starting ₹5,000</p>
+                <button onclick="bookArtist('Priya Makeup Studio')">Book Now</button>
+                <button class="favorite-btn" onclick="toggleFavorite('Priya Makeup Studio')">🤍 Add to Favorites</button>
+            </div>
+
+            <div class="artist-card" data-category="photography" data-price="10000">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Wedding photography">
+                <h3>Royal Wedding Photography</h3>
+                <p>Wedding Photographer</p>
+                <p class="rating">⭐ 4.8/5</p>
+                <p class="price">Starting ₹10,000</p>
+                <button onclick="bookArtist('Royal Wedding Photography')">Book Now</button>
+                <button class="favorite-btn" onclick="toggleFavorite('Royal Wedding Photography')">🤍 Add to Favorites</button>
+            </div>
+
+            <div class="artist-card" data-category="bridalwear" data-price="8000">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Bridal fashion">
+                <h3>Ananya Bridal Studio</h3>
+                <p>Bridal Wear Designer</p>
+                <p class="rating">⭐ 4.9/5</p>
+                <p class="price">Starting ₹8,000</p>
+                <button onclick="bookArtist('Ananya Bridal Studio')">Book Now</button>
+                <button class="favorite-btn" onclick="toggleFavorite('Ananya Bridal Studio')">🤍 Add to Favorites</button>
+            </div>
+
+            <div class="artist-card" data-category="mehndi" data-price="3000">
+                <img src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=600" alt="Mehndi design">
+                <h3>Mehndi Magic</h3>
+                <p>Mehndi Artist</p>
+                <p class="rating">⭐ 4.7/5</p>
+                <p class="price">Starting ₹3,000</p>
+                <button onclick="bookArtist('Mehndi Magic')">Book Now</button>
+                <button class="favorite-btn" onclick="toggleFavorite('Mehndi Magic')">🤍 Add to Favorites</button>
+            </div>
+
+        </div>
+        <p id="noArtists" class="empty-message" hidden>No artists found.</p>
+    </section>
+
+<!-- Artist Details -->
+<section id="artistDetails" class="section">
+    <h2>Artist Details</h2>
+    <p class="section-description">
+        Learn more about our talented bridal professionals.
+    </p>
+
+    <div class="artist-detail-container">
+
+        <div class="artist-detail-card">
+            <h3>Priya Makeup Studio</h3>
+            <p>💄 Professional Bridal Makeup Artist</p>
+            <p>📍 Mumbai</p>
+            <p>⭐ Rating: 4.9/5</p>
+            <p>Experience: 8 Years</p>
+            <p>Starting Price: ₹5,000</p>
+            <p>Specialized in HD makeup, airbrush makeup
+                and traditional bridal looks.</p>
+
+            <button onclick="bookArtist('Priya Makeup Studio')">
+                Book This Artist
+            </button>
+            <button onclick="viewArtistDetails('Priya Makeup Studio')">
+    View Details
+</button>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Wishlist -->
+    <section id="wishlist" class="section wishlist-section">
+        <h2>💖 My Favorite Artists</h2>
+        <p class="section-description">Your saved bridal artists in one place.</p>
+        <div id="wishlistContainer" class="artist-container">
+            <p>No favorite artists added yet.</p>
+        </div>
+    </section>
+
+
+
+<!-- Portfolio -->
+<section id="portfolio" class="section">
+    <h2>Our Bridal Portfolio</h2>
+    <p class="section-description">
+        Beautiful bridal looks and wedding inspirations.
+    </p>
+
+    <div class="portfolio-container">
+
+        <div class="portfolio-card">
+           <img src="https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=600"
+     alt="Bridal makeup inspiration">
+            <h3>Bridal Makeup</h3>
+        </div>
+
+        <div class="portfolio-card">
+            <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Wedding couple">
+            <h3>Wedding Photography</h3>
+        </div>
+
+        <div class="portfolio-card">
+            <img src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Wedding ceremony">
+            <h3>Wedding Celebration</h3>
+        </div>
+
+        <div class="portfolio-card">
+            <img src="https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Bridal fashion">
+            <h3>Bridal Inspiration</h3>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Booking Dashboard -->
+    <section id="dashboard" class="section">
+        <h2>My Booking Dashboard</h2>
+        <p class="section-description">Book and manage your bridal services.</p>
+
+        <form id="bookingForm" class="form-box">
+            <label for="customerName">Your Name</label>
+            <input type="text" id="customerName" required placeholder="Enter your name">
+
+            <label for="customerPhone">Phone Number</label>
+            <input type="tel" id="customerPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+
+            <label for="bookingArtist">Select Artist</label>
+            <select id="bookingArtist" required>
+                <option value="">Choose an artist</option>
+                <option>Priya Makeup Studio</option>
+                <option>Royal Wedding Photography</option>
+                <option>Ananya Bridal Studio</option>
+                <option>Mehndi Magic</option>
+            </select>
+
+            <label for="bookingService">Select Service</label>
+            <select id="bookingService" required>
+                <option value="">Choose a service</option>
+                <option>Bridal Makeup</option>
+                <option>Photography</option>
+                <option>Bridal Wear</option>
+                <option>Mehndi Art</option>
+                <option>Hair Styling</option>
+                <option>Skincare</option>
+            </select>
+
+            <label for="bookingDate">Booking Date</label>
+            <input type="date" id="bookingDate" required>
+
+            <label for="bookingTime">Booking Time</label>
+            <input type="time" id="bookingTime" required>
+
+            <label for="bookingPackage">Select Package</label>
+            <select id="bookingPackage" required>
+                <option value="">Choose a package</option>
+                <option>Basic Package</option>
+                <option>Premium Package</option>
+                <option>Luxury Package</option>
+            </select>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+
+        <h3 class="subheading">My Bookings</h3>
+        <div id="bookingList" class="booking-list">
+            <p>No bookings yet.</p>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+        <h2>Customer Reviews</h2>
+        <p class="section-description">Share your experience with our artists.</p>
+
+        <form id="reviewForm" class="form-box">
+            <label for="reviewName">Your Name</label>
+            <input type="text" id="reviewName" required placeholder="Enter your name">
+
+            <label for="reviewArtist">Select Artist</label>
+            <select id="reviewArtist" required>
+                <option value="">Choose an artist</option>
+                <option>Priya Makeup Studio</option>
+                <option>Royal Wedding Photography</option>
+                <option>Ananya Bridal Studio</option>
+                <option>Mehndi Magic</option>
+            </select>
+
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating" required>
+                <option value="">Choose rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5 - Excellent</option>
+                <option value="4">⭐⭐⭐⭐ 4 - Very Good</option>
+                <option value="3">⭐⭐⭐ 3 - Good</option>
+                <option value="2">⭐⭐ 2 - Average</option>
+                <option value="1">⭐ 1 - Poor</option>
+            </select>
+
+            <label for="reviewMessage">Your Review</label>
+            <textarea id="reviewMessage" rows="4" required placeholder="Write your review"></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+
+        <div id="reviewList" class="review-list">
+            <p>No reviews yet.</p>
+        </div>
+    </section>
+
+    <!-- Login and Register -->
+    <section id="login" class="section">
+        <h2>Account</h2>
+
+        <div class="account-container">
+            <form id="registerForm" class="form-box">
+                <h3>Create Account</h3>
+                <label for="registerName">Name</label>
+                <input type="text" id="registerName" required placeholder="Your name">
+
+                <label for="registerEmail">Email</label>
+                <input type="email" id="registerEmail" required placeholder="Your email">
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" required minlength="6" placeholder="At least 6 characters">
+
+                <button type="submit">Register</button>
+            </form>
+
+            <form id="loginForm" class="form-box">
+                <h3>Login</h3>
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required placeholder="Your email">
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="Your password">
+
+                <button type="submit">Login</button>
+                <button type="button" id="logoutButton" class="secondary-btn">Logout</button>
+                <p id="loginMessage"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BridalGlow | Your Dream Wedding, Our Beautiful Services.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
